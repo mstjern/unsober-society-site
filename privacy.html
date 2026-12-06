@@ -38,15 +38,18 @@
         <li><strong>Your groups:</strong> the groups you create or join, their names, who is in each one and since when, who owns it, its invite code, and your requests to join (with whether they were approved or declined). Members of a group see its name and members. A group’s owner sees requests to join it.</li>
         <li><strong>Your check-ins:</strong> the photo, an optional caption, the venue name and city, when you posted, and which groups you chose. A check-in is seen only by people who were members of one of those groups when you posted it. Someone who joins later never sees earlier check-ins, and someone who leaves or is removed stops seeing them.</li>
         <li><strong>A map point on a check-in</strong>, unless you turn off “Show on map” when posting (see <a href="#location">Location</a>).</li>
+        <li><strong>Places you save</strong> (starting with version 1.4): the name and city of each venue you save, with the venue’s own location when it came from Apple Maps, never your position. They are stored with your account, seen only by you, and deleted with your account.</li>
+        <li><strong>Your Nearby setting</strong>, and whether each check-in counts in Nearby’s anonymous totals (off unless you turn it on; see <a href="#nearby">Nearby</a>). Nobody sees these.</li>
         <li><strong>Your reactions</strong> (🍻 or 🖕) and when you gave them. They are seen with the check-in by people who share a group with you.</li>
         <li><strong>Device tokens</strong>, only if you allow notifications, so Apple can deliver them to your phone. Nobody sees them. When you sign out, the app asks our server to remove your phone’s token.</li>
+        <li><strong>When you last opened the app</strong> (starting with version 1.3): one time per account, replaced each time you open the app, used only to count the number on the app icon. Nobody sees it.</li>
         <li><strong>A record of each notification:</strong> what kind it was, who it was for, who caused it, the check-in or group it is about, when, and whether it was delivered. Phones are recorded only as a one-way code (a hash), not the device token. Nobody sees this.</li>
         <li><strong>Reports you make</strong> (what you reported, the reason, an optional note, and when) and <strong>the people you block</strong>. Reports are seen only by us. Your blocks are seen only by you; the person you block is not told.</li>
         <li><strong>Which version of the Terms you accepted.</strong></li>
       </ul>
 
       <h3>Photos</h3>
-      <p>Check-in photos are taken with the camera inside the app or picked from your library. Before a photo or profile photo is uploaded, the app shrinks it and removes all its metadata, so no location or camera details leave your phone. Photos are kept in private storage. The app opens them through short-lived links that our server gives only to people allowed to see them. A notification about a check-in carries a link to its photo that works for one hour, so your phone can show the photo with the notification.</p>
+      <p>Check-in photos are taken with the camera inside the app or picked from your library. Before a photo or profile photo is uploaded, the app shrinks it and removes all its metadata, so no location or camera details leave your phone. Photos are kept in private storage. The app opens them through short-lived links that our server gives only to people allowed to see them. A notification about a check-in carries a link to its photo that works for up to one hour, so your phone can show the photo with the notification. Photos are deleted from our servers 48 hours after you post them (see <a href="#retention">How long data is kept</a>).</p>
 
       <h3>What we do not collect</h3>
       <ul>
@@ -57,7 +60,7 @@
       </ul>
 
       <h3>Kept only on your phone</h3>
-      <p>Your sign-in session, your answer to the drinking-age question, and which groups you last posted to (so the app can pick them again).</p>
+      <p>Your sign-in session, your answer to the drinking-age question, which groups you last posted to (so the app can pick them again), the last few venues you checked in at (cleared when you sign out), which map layer you last picked, and whether the app has asked you about Nearby.</p>
 
       <h2 id="location">Location</h2>
       <p>Location is optional and used only while the app is open, never in the background: when you check in, and to show where you are on the map.</p>
@@ -67,6 +70,18 @@
         <li><strong>12 hours.</strong> The map shows only check-ins from the last 12 hours, to members who can see them anyway. After 12 hours nobody can see a check-in’s map point, and it is deleted within about an hour after that, whether it was a venue’s location or a 500 m square with its neighbourhood name.</li>
         <li><strong>The venue name and city</strong> stay part of the check-in for as long as it exists. When a check-in has a city but no point, a viewer’s phone asks Apple Maps where that city is, to place it on the map.</li>
         <li>Your own position on the map (the blue dot) is drawn by your phone and never sent anywhere.</li>
+      </ul>
+
+      <h2 id="nearby">Nearby (anonymous counts)</h2>
+      <p>Starting with version 1.3, the map has a Nearby layer that shows how many people are out around you tonight, such as “5+ at The Rustic tonight”. It shows only counts. Your name, photo and exact time are never shown.</p>
+      <ul>
+        <li><strong>Off until you turn it on.</strong> Your check-ins count only if you turn on “Count me in Nearby” (the app asks once, and the setting is in You). Each check-in with a map point then has a “Count in Nearby” switch. Only check-ins with a map point (a venue’s location or a 500 m square) count.</li>
+        <li><strong>Turning it off</strong> removes your check-ins from Nearby within 15 minutes. Turning it back on doesn’t bring old ones back.</li>
+        <li><strong>Only groups of people.</strong> A count appears only once 3 or more different people checked in there (5 or more for a city). Counts are rounded down to 3+, 5+, 10+ or 25+. A venue’s name shows only when 3 or more people used the same name at the same place.</li>
+        <li><strong>Timing.</strong> A check-in counts only after 30 minutes, and for 12 hours (a city’s weekly total covers 7 days). At most one check-in per person every 2 hours counts. A new account’s check-ins count once it is 24 hours old. Counts are recalculated every 15 minutes.</li>
+        <li><strong>Not counted:</strong> check-ins that were removed or hidden after reports, and those of suspended accounts.</li>
+        <li><strong>What the server keeps.</strong> The counts store only the place (a venue’s location, a 500 m square or a city), the rounded count and when it was calculated; no person, check-in or time. Whether a check-in counts and your setting are stored with your check-in and your profile, and are deleted with them.</li>
+        <li><strong>Looking at Nearby</strong> does not need the setting. Your phone sends the 500 m square it is in (never your exact position) and your city, or only your city without location. Our server uses them to pick the counts and does not store them.</li>
       </ul>
 
       <h2>Notifications</h2>
@@ -81,12 +96,13 @@
       <p>These services may keep short-lived technical logs, such as IP addresses, as part of running their service. We do not use them to track anyone.</p>
       <p>Magnus, as the operator, can see everything that is stored, in order to run and fix the app.</p>
 
-      <h2>How long data is kept</h2>
+      <h2 id="retention">How long data is kept</h2>
       <ul>
         <li>Your data is kept while you have an account.</li>
         <li>You can delete any of your check-ins at any time; the app then deletes its photo too. Deleting a check-in also deletes its reactions and the notification records about it.</li>
         <li>You can change or remove your profile photo; the app deletes the old file.</li>
         <li>A check-in’s map point (the venue’s location or the 500 m square) can no longer be seen after 12 hours, and is deleted within about an hour after that.</li>
+        <li><strong>48 hours.</strong> A check-in’s photo stops showing in the app 48 hours after you post it, for you as well as your groups, and it is deleted from our servers shortly after that, normally within about 15 minutes. A photo someone’s app had already opened just before then can stay viewable on that phone for up to about an hour. The rest of the check-in (the venue, caption, reactions and comments) stays until you delete it. Two exceptions: a photo whose check-in has an open report is kept until we have reviewed the report, and a photo we are required by law to preserve (a legal hold, for example after we report illegal content to the authorities) is kept for as long as the law requires. In both cases it no longer shows in the app after the 48 hours. Copies on people’s phones are not on our servers and are not covered: screenshots, images shared from the app, photos saved to a phone, and the preview a notification leaves on a phone.</li>
         <li>Leaving a group, or being removed from one, ends your access to its check-ins straight away. Your earlier check-ins stay visible to the group’s other members who could already see them, until you delete them.</li>
         <li>A check-in you report is hidden from you straight away. A check-in reported by two different people is hidden from everyone until we have reviewed it.</li>
         <li>A check-in we remove for breaking the terms is hidden from everyone, including the person who posted it.</li>
@@ -100,6 +116,7 @@
         <li>your sign-in, and the app’s link to your Apple ID, which is disconnected at Apple as Apple requires;</li>
         <li>all your check-ins and their photos, captions, venues and map points;</li>
         <li>your reactions, your group memberships and your requests to join;</li>
+        <li>the places you saved;</li>
         <li>your device tokens and the notifications sent to you;</li>
         <li>the people you blocked, and the reports you made.</li>
       </ul>

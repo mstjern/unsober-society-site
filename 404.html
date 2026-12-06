@@ -6,7 +6,20 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0e0e0e">
   <meta name="robots" content="noindex">
-  <title>Not found · Unsober Society</title>
+  <!-- Link previews (Messages, WhatsApp, Slack) don't run the script below, and GitHub Pages
+       serves this page for every /join/<code> link, so the static title and tags speak for the
+       invite. A real missing page still shows "Page not found" in the body. -->
+  <title>You’re invited · Unsober Society</title>
+  <meta name="description" content="Join your crew on Unsober Society: night out photos with friends, in private invite-only groups.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unsober Society">
+  <meta property="og:title" content="You’re invited to a crew on Unsober Society">
+  <meta property="og:description" content="Night out photos with friends, in private invite-only groups. Tap to join on iPhone.">
+  <meta property="og:image" content="https://unsober-society.stjernstrom.com/img/og-invite.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6836925608">
   <!-- GitHub Pages serves this page for every missing path, including /join/<code>, so every link
        here is absolute. -->
   <link rel="stylesheet" href="/style.css">
@@ -48,19 +61,26 @@
     // letters or digits (as the app's InviteLink.isValid); anything else stays "not found".
     (function () {
       var match = /^\/join\/([^\/]*)\/?$/.exec(location.pathname);
-      if (match === null || !/^[a-z0-9]{10}$/.test(match[1])) return;
+      if (match === null || !/^[a-z0-9]{10}$/.test(match[1])) {
+        document.title = "Not found · Unsober Society";
+        return;
+      }
       var code = match[1];
+      // Where the link came from (?src=recap on a shared Tonight recap), passed on to the app so
+      // the join request can record it. Only known values; anything else is dropped.
+      var src = new URLSearchParams(location.search).get("src");
+      var query = src === "recap" || src === "invite" ? "?src=" + src : "";
       document.title = "You’re invited · Unsober Society";
       document.getElementById("not-found").hidden = true;
       document.getElementById("invite").hidden = false;
       document.getElementById("invite-code").textContent = code;
-      document.getElementById("open-app").setAttribute("href", "unsober://join/" + code);
+      document.getElementById("open-app").setAttribute("href", "unsober://join/" + code + query);
 
       // The invite doesn't survive installing the app, so the App Store button copies the link on
       // the way; the app's "Join with a link" sheet pastes it. Copying needs the tap itself (a user
       // gesture), so it happens here, and the App Store opens once the copy has settled. A failed
       // copy never keeps anyone from the App Store; the href still works without JavaScript.
-      var link = "https://unsober-society.stjernstrom.com/join/" + code;
+      var link = "https://unsober-society.stjernstrom.com/join/" + code + query;
       var store = document.getElementById("app-store");
       store.addEventListener("click", function (event) {
         // A new tab or window (modifier keys) needs no help: the link opens as it is.
